@@ -17,6 +17,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleanguard.app.data.scan.SocialApp
 import com.cleanguard.app.ui.components.*
+import com.cleanguard.app.ui.motion.LocalMotion
+import com.cleanguard.app.ui.motion.springSpec
 import com.cleanguard.app.ui.theme.LocalNeoColors
 import com.cleanguard.app.util.formatBytes
 
@@ -72,7 +74,7 @@ fun SocialScreen(onBack: () -> Unit, onMessage: (String) -> Unit, viewModel: Soc
             s.cats[app].orEmpty().forEach { cat ->
                 item(key = cat.id) {
                     val open = cat.id in expanded
-                    Box(Modifier.animateItem().animateContentSize().padding(end = 4.dp, bottom = 4.dp)) {
+                    Box(Modifier.animateItem().animateContentSize(LocalMotion.current.springSpec(stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow)).padding(end = 4.dp, bottom = 4.dp)) {
                         CleanCategoryCard(
                             cat, s.selected, open,
                             onToggleExpand = { if (open) expanded.remove(cat.id) else expanded.add(cat.id) },

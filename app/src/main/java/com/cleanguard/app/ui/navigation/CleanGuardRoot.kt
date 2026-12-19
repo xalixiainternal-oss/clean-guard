@@ -87,6 +87,11 @@ object Routes {
     const val FAQ = "about/faq"
 }
 
+private val EmphasizedDecelerate = androidx.compose.animation.core.CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+private val EmphasizedAccelerate = androidx.compose.animation.core.CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+private val tabRoutes = setOf(Routes.HOME, Routes.CLEANER, Routes.ADBLOCK, Routes.ABOUT)
+private fun isTabMove(from: String?, to: String?) = from in tabRoutes && to in tabRoutes
+
 private val tabs = listOf(
     NeoNavItem(Routes.HOME, "Beranda", Icons.Outlined.Home),
     NeoNavItem(Routes.CLEANER, "Pembersih", Icons.Outlined.CleaningServices),
@@ -134,10 +139,17 @@ fun CleanGuardRoot(startRoute: String? = null) {
             navController = nav,
             startDestination = Routes.HOME,
             modifier = Modifier.padding(inner),
-            enterTransition = { fadeIn(motion.tweenSpec(240)) + slideInHorizontally(motion.tweenSpec(320)) { it / 14 } },
-            exitTransition = { fadeOut(motion.tweenSpec(160)) },
-            popEnterTransition = { fadeIn(motion.tweenSpec(240)) },
-            popExitTransition = { fadeOut(motion.tweenSpec(160)) + slideOutHorizontally(motion.tweenSpec(280)) { it / 14 } },
+            // Pindah antar-tab: hanya pudar singkat (tanpa geser) supaya ringan. Layar detail: pudar + geser pendek.
+            enterTransition = {
+                if (isTabMove(initialState.destination.route, targetState.destination.route)) fadeIn(motion.tweenSpec(180, EmphasizedDecelerate))
+                else fadeIn(motion.tweenSpec(260, EmphasizedDecelerate)) + slideInHorizontally(motion.tweenSpec(320, EmphasizedDecelerate)) { it / 18 }
+            },
+            exitTransition = { fadeOut(motion.tweenSpec(120, EmphasizedAccelerate)) },
+            popEnterTransition = { fadeIn(motion.tweenSpec(220, EmphasizedDecelerate)) },
+            popExitTransition = {
+                if (isTabMove(initialState.destination.route, targetState.destination.route)) fadeOut(motion.tweenSpec(120, EmphasizedAccelerate))
+                else fadeOut(motion.tweenSpec(140, EmphasizedAccelerate)) + slideOutHorizontally(motion.tweenSpec(260, EmphasizedAccelerate)) { it / 18 }
+            },
         ) {
             composable(Routes.HOME) {
                 HomeScreen(

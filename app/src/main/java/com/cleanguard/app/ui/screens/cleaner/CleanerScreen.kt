@@ -23,6 +23,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cleanguard.app.ui.components.*
 import com.cleanguard.app.ui.navigation.Routes
+import com.cleanguard.app.ui.motion.LocalMotion
+import com.cleanguard.app.ui.motion.springSpec
 import com.cleanguard.app.ui.theme.LocalNeoColors
 import com.cleanguard.app.util.Access
 import com.cleanguard.app.util.formatAgo
@@ -121,7 +123,7 @@ fun CleanerScreen(
 
             items(state.categories, key = { it.id }) { cat ->
                 val isOpen = cat.id in expanded
-                Box(Modifier.animateItem().animateContentSize(spring(stiffness = Spring.StiffnessMediumLow)).padding(end = 4.dp, bottom = 4.dp)) {
+                Box(Modifier.animateItem().animateContentSize(LocalMotion.current.springSpec(stiffness = Spring.StiffnessMediumLow)).padding(end = 4.dp, bottom = 4.dp)) {
                     CleanCategoryCard(
                         cat = cat,
                         selected = state.selected,

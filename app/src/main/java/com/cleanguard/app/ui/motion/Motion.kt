@@ -47,7 +47,7 @@ fun <T> MotionSetting.tweenSpec(millis: Int, easing: Easing = FastOutSlowInEasin
 }
 
 fun <T> MotionSetting.springSpec(
-    damping: Float = Spring.DampingRatioMediumBouncy,
+    damping: Float = Spring.DampingRatioLowBouncy,
     stiffness: Float = Spring.StiffnessMedium,
 ): FiniteAnimationSpec<T> = when (this) {
     MotionSetting.OFF -> tween(0)
