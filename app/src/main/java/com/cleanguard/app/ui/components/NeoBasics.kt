@@ -287,7 +287,9 @@ fun NeoBottomBar(
     val c = LocalNeoColors.current
     Column(modifier.fillMaxWidth().background(c.surface)) {
         Box(Modifier.fillMaxWidth().height(NeoTokens.Border).background(c.ink))
-        Row(Modifier.fillMaxWidth().navigationBarsPadding().heightIn(min = 68.dp)) {
+        // Tinggi mengikuti isi (min 68 dp) agar aman untuk font besar. Jangan pakai fillMaxHeight di sini:
+        // slot bottomBar memberi batas tinggi seluruh layar, sehingga bilah akan melebar memenuhi layar.
+        Row(Modifier.fillMaxWidth().navigationBarsPadding()) {
             items.forEach { item ->
                 val selected = item.route == selectedRoute
                 val bg by animateColorAsState(if (selected) c.muted else Color.Transparent, LocalMotion.current.tweenSpec(200), label = "tabBg")
@@ -295,7 +297,7 @@ fun NeoBottomBar(
                 Box(
                     Modifier
                         .weight(1f)
-                        .fillMaxHeight()
+                        .heightIn(min = 68.dp)
                         .background(bg)
                         .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(item.route) }),
                 ) {
