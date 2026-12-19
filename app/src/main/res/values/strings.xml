@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CleanGuard</string>
+    <string name="home_tag">PENYIMPANAN, RAM, BATERAI, SKOR · SEMUA DI PERANGKAT</string>
+    <string name="shortcut_clean">Bersihkan</string>
+    <string name="shortcut_adblock">Blokir Iklan</string>
+    <string name="shortcut_find">Cari File</string>
+</resources>

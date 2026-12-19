@@ -1,0 +1,7 @@
+||google-analytics.com^
+||app-measurement.com^
+||scorecardresearch.com^
+||appsflyer.com^
+||adjust.com^
+||hotjar.com^
+||mixpanel.com^

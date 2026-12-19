@@ -1,0 +1,5 @@
+# Baseline Profile tulisan tangan: mengompilasi lebih dulu kelas aplikasi di jalur startup dan layar utama.
+# Library Compose/AndroidX sudah membawa profilnya sendiri (diinstal profileinstaller).
+# Untuk profil hasil ukur, jalankan modul :macrobenchmark (lihat README).
+HSPLcom/cleanguard/app/**;->**(**)**
+Lcom/cleanguard/app/**;

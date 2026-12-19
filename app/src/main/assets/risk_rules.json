@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "default": {
+    "risk": "HATI_HATI",
+    "reason": "Jenis file ini tidak dikenali, jadi diperlakukan hati-hati.",
+    "impact": "Belum jelas apa dampaknya bila dihapus."
+  },
+  "rules": [
+    {
+      "id": "db-files",
+      "risk": "BERISIKO",
+      "specific": true,
+      "reason": "Database aplikasi: menyimpan data akun, chat, atau pengaturan.",
+      "impact": "Aplikasi bisa error, kehilangan data, atau meminta login ulang.",
+      "ext": [
+        "db",
+        "sqlite",
+        "sqlite3",
+        "db-wal",
+        "db-shm",
+        "db-journal",
+        "realm"
+      ]
+    },
+    {
+      "id": "db-dirs",
+      "risk": "BERISIKO",
+      "specific": true,
+      "reason": "Berada di folder databases atau shared_prefs milik aplikasi.",
+      "impact": "Aplikasi bisa error atau kehilangan pengaturan dan data akun.",
+      "pathContains": [
+        "/databases/",
+        "/shared_prefs/"
+      ]
+    },
+    {
+      "id": "chat-backup",
+      "risk": "BERISIKO",
+      "specific": true,
+      "reason": "Backup chat terenkripsi.",
+      "impact": "Riwayat chat tidak bisa dipulihkan bila backup ini satu-satunya.",
+      "ext": [
+        "crypt5",
+        "crypt7",
+        "crypt8",
+        "crypt9",
+        "crypt10",
+        "crypt11",
+        "crypt12",
+        "crypt14",
+        "crypt15",
+        "mcrypt1"
+      ]
+    },
+    {
+      "id": "keys-certs",
+      "risk": "BERISIKO",
+      "specific": true,
+      "reason": "Kunci, sertifikat, atau brankas sandi.",
+      "impact": "Akses ke akun atau data terenkripsi bisa hilang permanen.",
+      "ext": [
+        "jks",
+        "keystore",
+        "p12",
+        "pfx",
+        "pem",
+        "key",
+        "kdbx",
+        "kdb",
+        "gpg"
+      ]
+    },
+    {
+      "id": "app-config",
+      "risk": "BERISIKO",
+      "specific": true,
+      "reason": "File konfigurasi di dalam folder aplikasi.",
+      "impact": "Aplikasi bisa error atau kembali ke pengaturan awal.",
+      "owner": [
+        "*"
+      ],
+      "ext": [
+        "json",
+        "xml",
+        "cfg",
+        "conf",
+        "ini",
+        "properties",
+        "plist"
+      ]
+    },
+    {
+      "id": "account-names",
+      "risk": "BERISIKO",
+      "specific": true,
+      "reason": "Nama file menunjukkan data akun, token, atau sandi.",
+      "impact": "Kamu bisa kehilangan akses ke akun atau catatan sandi.",
+      "nameRegex": "(?i)(token|credential|session|passwd|password|secret|account)",
+      "ext": [
+        "json",
+        "xml",
+        "txt",
+        "dat",
+        "bin",
+        "csv"
+      ]
+    },
+    {
+      "id": "apk-other",
+      "risk": "HATI_HATI",
+      "specific": true,
+      "reason": "Installer yang belum terpasang atau versinya lebih baru dari yang terpasang.",
+      "impact": "Kamu perlu mengunduh lagi bila ingin memasangnya.",
+      "ext": [
+        "apk"
+      ],
+      "apkInstalled": false
+    },
+    {
+      "id": "leftover-dir",
+      "risk": "HATI_HATI",
+      "specific": true,
+      "reason": "Folder bernama paket aplikasi yang tidak lagi terpasang.",
+      "impact": "Bila isinya masih kamu butuhkan (mis. save game), datanya hilang.",
+      "kind": [
+        "leftover"
+      ],
+      "ownerUninstalled": true
+    },
+    {
+      "id": "social-sent",
+      "risk": "HATI_HATI",
+      "specific": true,
+      "reason": "Media yang kamu kirim; bisa jadi satu-satunya salinan.",
+      "impact": "Salinan di HP ini hilang.",
+      "kind": [
+        "social-sent"
+      ]
+    },
+    {
+      "id": "social-voice",
+      "risk": "HATI_HATI",
+      "specific": true,
+      "reason": "Voice note lebih dari 90 hari.",
+      "impact": "Tidak bisa diputar lagi bila tidak ada salinan lain.",
+      "kind": [
+        "social-voice"
+      ]
+    },
+    {
+      "id": "social-old-wa",
+      "risk": "HATI_HATI",
+      "specific": true,
+      "reason": "Media WhatsApp diterima lebih dari 180 hari.",
+      "impact": "Media hilang dari HP; chat tetap ada.",
+      "kind": [
+        "social-old"
+      ],
+      "owner": [
+        "com.whatsapp"
+      ]
+    },
+    {
+      "id": "social-old-tg",
+      "risk": "HATI_HATI",
+      "specific": true,
+      "reason": "Media Telegram lebih dari 90 hari (sering bisa diunduh ulang dari cloud).",
+      "impact": "Chat rahasia atau media tersimpan tidak bisa diunduh ulang.",
+      "kind": [
+        "social-old"
+      ],
+      "owner": [
+        "org.telegram.messenger"
+      ]
+    },
+    {
+      "id": "temp-ext",
+      "risk": "AMAN",
+      "specific": true,
+      "reason": "File sementara yang dibuat aplikasi atau unduhan yang terhenti.",
+      "impact": "Tidak ada; aplikasi membuatnya lagi bila perlu.",
+      "ext": [
+        "tmp",
+        "temp",
+        "part",
+        "crdownload",
+        "partial"
+      ]
+    },
+    {
+      "id": "temp-name",
+      "risk": "AMAN",
+      "specific": true,
+      "reason": "File sementara (nama diawali ~$ atau diakhiri ~).",
+      "impact": "Tidak ada.",
+      "nameRegex": "^~\\$|~$"
+    },
+    {
+      "id": "log-ext",
+      "risk": "AMAN",
+      "specific": true,
+      "reason": "Catatan debug lama.",
+      "impact": "Tidak ada.",
+      "ext": [
+        "log"
+      ]
+    },
+    {
+      "id": "thumb-path",
+      "risk": "AMAN",
+      "specific": true,
+      "reason": "Cache gambar mini yang dibuat otomatis oleh galeri.",
+      "impact": "Galeri membuat ulang thumbnail dengan sedikit lebih lambat sekali.",
+      "pathContains": [
+        "/.thumbnails/",
+        "/.thumbs/"
+      ]
+    },
+    {
+      "id": "thumb-name",
+      "risk": "AMAN",
+      "specific": true,
+      "reason": "Cache gambar mini yang dibuat otomatis oleh galeri.",
+      "impact": "Galeri membuat ulang thumbnail dengan sedikit lebih lambat sekali.",
+      "nameRegex": "^\\.thumbdata"
+    },
+    {
+      "id": "apk-installed",
+      "risk": "AMAN",
+      "specific": true,
+      "reason": "Installer aplikasi yang sudah terpasang (versi sama atau lebih baru).",
+      "impact": "Tidak ada; aplikasi tetap terpasang.",
+      "ext": [
+        "apk"
+      ],
+      "apkInstalled": true
+    },
+    {
+      "id": "empty-dir",
+      "risk": "AMAN",
+      "specific": true,
+      "reason": "Folder kosong tanpa isi.",
+      "impact": "Tidak ada.",
+      "kind": [
+        "emptydir"
+      ]
+    },
+    {
+      "id": "app-cache-dir",
+      "risk": "AMAN",
+      "specific": true,
+      "reason": "Cache di dalam folder aplikasi; dibuat ulang otomatis.",
+      "impact": "Aplikasi memuat ulang data sekali.",
+      "owner": [
+        "*"
+      ],
+      "pathContains": [
+        "/cache/",
+        "/code_cache/"
+      ]
+    },
+    {
+      "id": "app-cache-kind",
+      "risk": "AMAN",
+      "specific": true,
+      "reason": "Cache aplikasi dibuat ulang otomatis.",
+      "impact": "Aplikasi memuat ulang data sekali.",
+      "kind": [
+        "appcache"
+      ]
+    },
+    {
+      "id": "social-status",
+      "risk": "AMAN",
+      "specific": true,
+      "reason": "Status yang dilihat dan tersimpan sementara oleh aplikasi.",
+      "impact": "Tidak ada; status itu hilang sendiri dari aplikasinya.",
+      "kind": [
+        "social-status"
+      ]
+    },
+    {
+      "id": "user-photos",
+      "risk": "HATI_HATI",
+      "specific": false,
+      "reason": "Foto pribadi.",
+      "impact": "Foto hilang bila tidak ada salinan lain.",
+      "ext": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "gif",
+        "heic",
+        "heif",
+        "bmp"
+      ]
+    },
+    {
+      "id": "user-videos",
+      "risk": "HATI_HATI",
+      "specific": false,
+      "reason": "Video pribadi.",
+      "impact": "Video hilang bila tidak ada salinan lain.",
+      "ext": [
+        "mp4",
+        "mkv",
+        "mov",
+        "avi",
+        "3gp",
+        "webm",
+        "m4v"
+      ]
+    },
+    {
+      "id": "user-audio",
+      "risk": "HATI_HATI",
+      "specific": false,
+      "reason": "Audio atau rekaman pribadi.",
+      "impact": "Rekaman hilang bila tidak ada salinan lain.",
+      "ext": [
+        "mp3",
+        "m4a",
+        "aac",
+        "wav",
+        "flac",
+        "ogg",
+        "opus",
+        "amr"
+      ]
+    },
+    {
+      "id": "user-docs",
+      "risk": "HATI_HATI",
+      "specific": false,
+      "reason": "Dokumen pribadi.",
+      "impact": "Dokumen hilang bila tidak ada salinan lain.",
+      "ext": [
+        "pdf",
+        "doc",
+        "docx",
+        "xls",
+        "xlsx",
+        "ppt",
+        "pptx",
+        "txt",
+        "epub",
+        "csv",
+        "odt"
+      ]
+    },
+    {
+      "id": "archives",
+      "risk": "HATI_HATI",
+      "specific": false,
+      "reason": "Arsip (zip, rar, dst.) yang mungkin masih dipakai.",
+      "impact": "Isi arsip hilang bila tidak ada salinan lain.",
+      "ext": [
+        "zip",
+        "rar",
+        "7z",
+        "tar",
+        "gz"
+      ]
+    },
+    {
+      "id": "game-data",
+      "risk": "HATI_HATI",
+      "specific": false,
+      "reason": "Data game atau aplikasi berukuran besar (.obb).",
+      "impact": "Game perlu mengunduh ulang datanya.",
+      "ext": [
+        "obb"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="clean" android:enabled="true" android:icon="@drawable/ic_stat_clean" android:shortcutShortLabel="@string/shortcut_clean">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.cleanguard.app" android:targetClass="com.cleanguard.app.MainActivity">
+            <extra android:name="route" android:value="cleaner" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="adblock" android:enabled="true" android:icon="@drawable/ic_stat_clean" android:shortcutShortLabel="@string/shortcut_adblock">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.cleanguard.app" android:targetClass="com.cleanguard.app.MainActivity">
+            <extra android:name="route" android:value="adblock" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="find" android:enabled="true" android:icon="@drawable/ic_stat_clean" android:shortcutShortLabel="@string/shortcut_find">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.cleanguard.app" android:targetClass="com.cleanguard.app.MainActivity">
+            <extra android:name="route" android:value="tools/finder" />
+        </intent>
+    </shortcut>
+</shortcuts>
