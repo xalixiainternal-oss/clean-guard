@@ -232,7 +232,7 @@ class BackupViewModel @Inject constructor(
     fun export(uri: Uri) = work("Mengekspor") { repo.export(uri); "Cadangan disimpan." }
     fun read(uri: Uri) = work("Membaca cadangan") { pending = repo.read(uri); null }
     fun applyPending() { val b = pending ?: return; pending = null; work("Menerapkan") { repo.apply(b); reminder = b.reminderDays; "Cadangan diterapkan." } }
-    fun setReminder(days: Int) { prefs.reminderDays = days; reminder = days; ToolWork.reminder(ctx, days) }
+    fun updateReminder(days: Int) { prefs.reminderDays = days; reminder = days; ToolWork.reminder(ctx, days) }
 }
 
 @Composable
@@ -260,7 +260,7 @@ fun BackupScreen(onBack: () -> Unit, onMessage: (String) -> Unit, vm: BackupView
                 Text("PENGINGAT PEMBERSIHAN", style = MaterialTheme.typography.titleSmall)
                 Text("Notifikasi berkala untuk membuka CleanGuard. Tidak membersihkan apa pun sendiri.", style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(8.dp))
-                ChipRow(listOf(0 to "Mati", 7 to "Mingguan", 14 to "2 minggu", 30 to "Bulanan"), vm.reminder) { vm.setReminder(it) }
+                ChipRow(listOf(0 to "Mati", 7 to "Mingguan", 14 to "2 minggu", 30 to "Bulanan"), vm.reminder) { vm.updateReminder(it) }
             }
         }
         item(key = "widget") {
