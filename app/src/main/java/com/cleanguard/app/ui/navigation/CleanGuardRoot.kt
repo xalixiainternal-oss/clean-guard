@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -118,13 +119,13 @@ fun CleanGuardRoot(startRoute: String? = null) {
         snackbarHost = { NeoSnackbarHost(snackbar) },
         bottomBar = {
             if (tabs.any { it.route == route }) {
-                NeoBottomBar(tabs, route) { target ->
+                NeoBottomBar(tabs, route, onSelect = { target ->
                     nav.navigate(target) {
                         popUpTo(nav.graph.findStartDestination().id) { saveState = true }
                         launchSingleTop = true
                         restoreState = true
                     }
-                }
+                })
             }
         },
     ) { inner ->

@@ -18,7 +18,7 @@ data class DupGroup(val id: String, val sizeBytes: Long, val files: List<FileEnt
 
 object DuplicateFinder {
     private const val MIN_SIZE = 50_000L
-    private const val PARTIAL = 64 * 1024
+    private const val PARTIAL = 64L * 1024
 
     /** Ukuran dulu, lalu hash 64 KB pertama (pangkas cepat), lalu SHA-256 penuh. */
     suspend fun findExact(index: StorageIndex, onProgress: (done: Int, total: Int) -> Unit): List<DupGroup> =
